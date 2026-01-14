@@ -106,7 +106,7 @@
 
 #### 2.1.4 状態遷移
 
-```
+```text
 [Disconnected] --> (connect) --> [Connected]
 [Connected] --> (join) --> [Joined]
 [Joined] --> (publish) --> [Publishing]
@@ -603,12 +603,12 @@
 
 #### 2.4.2 必須RTPヘッダー拡張
 
-| 拡張              | URI                                                                       | 用途                  |
-| ----------------- | ------------------------------------------------------------------------- | --------------------- |
-| mid               | urn:ietf:params:rtp-hdrext:sdes:mid                                       | メディアID識別        |
-| rid               | urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id                             | Simulcastレイヤー識別 |
-| transport-wide-cc | http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01 | 輻輳制御              |
-| abs-send-time     | http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time                | 送信時刻              |
+| 拡張              | URI                                                                         | 用途                  |
+| ----------------- | --------------------------------------------------------------------------- | --------------------- |
+| mid               | urn:ietf:params:rtp-hdrext:sdes:mid                                         | メディアID識別        |
+| rid               | urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id                               | Simulcastレイヤー識別 |
+| transport-wide-cc | `http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01` | 輻輳制御              |
+| abs-send-time     | `http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time`                | 送信時刻              |
 
 #### 2.4.3 再ネゴシエーショントリガー
 
@@ -637,7 +637,7 @@ SDPに以下のrtcp-fb属性を含める必要がある:
 
 **SDP例（映像）:**
 
-```
+```text
 a=rtcp-fb:96 nack
 a=rtcp-fb:96 nack pli
 a=rtcp-fb:96 ccm fir
@@ -657,22 +657,23 @@ SFUは以下の両プロファイルをSDPで提示し、クライアントと�
 | Constrained Baseline Level 3.1 | 42e01f           | Safari・モバイル互換、低スペックデバイス向け |
 
 **共通パラメータ:**
-| パラメータ | 値 | 説明 |
-|------------|-----|------|
-| packetization-mode | 1 | Non-interleaved mode（必須） |
-| level-asymmetry-allowed | 1 | 送受信で異なるレベル許可 |
+
+| パラメータ              | 値  | 説明                         |
+| ----------------------- | --- | ---------------------------- |
+| packetization-mode      | 1   | Non-interleaved mode（必須） |
+| level-asymmetry-allowed | 1   | 送受信で異なるレベル許可     |
 
 ※ クライアントのデバイス性能・帯域に応じて適切なプロファイルが選択される
 
 **SDP例（H.264 High Profile）:**
 
-```
+```text
 a=fmtp:96 profile-level-id=640032;packetization-mode=1;level-asymmetry-allowed=1
 ```
 
 **SDP例（H.264 Constrained Baseline）:**
 
-```
+```text
 a=fmtp:96 profile-level-id=42e01f;packetization-mode=1;level-asymmetry-allowed=1
 ```
 
@@ -682,15 +683,16 @@ a=fmtp:96 profile-level-id=42e01f;packetization-mode=1;level-asymmetry-allowed=1
 - SDPにはprofile-id等を含めない（デフォルト値を使用）
 
 **Opus:**
-| パラメータ | 値 | 説明 |
-|------------|-----|------|
-| minptime | 10 | 最小パケット化時間（ms） |
-| useinbandfec | 1 | インバンドFEC有効化 |
-| stereo | 1 | ステレオ対応 |
+
+| パラメータ   | 値  | 説明                     |
+| ------------ | --- | ------------------------ |
+| minptime     | 10  | 最小パケット化時間（ms） |
+| useinbandfec | 1   | インバンドFEC有効化      |
+| stereo       | 1   | ステレオ対応             |
 
 **SDP例（Opus）:**
 
-```
+```text
 a=fmtp:111 minptime=10;useinbandfec=1;stereo=1
 ```
 
@@ -722,11 +724,12 @@ a=fmtp:111 minptime=10;useinbandfec=1;stereo=1
 - 帯域幅推定の更新間隔: 100ms
 
 **SFU側の挙動:**
-| 受信状況 | SFUの処理 |
-|---------|----------|
-| TWCCのみ受信 | TWCCで帯域幅推定 |
-| REMBのみ受信 | REMBで帯域幅推定（レガシークライアント対応） |
-| 両方受信 | TWCCを採用、REMBは無視 |
+
+| 受信状況       | SFUの処理                                          |
+| -------------- | -------------------------------------------------- |
+| TWCCのみ受信   | TWCCで帯域幅推定                                   |
+| REMBのみ受信   | REMBで帯域幅推定（レガシークライアント対応）       |
+| 両方受信       | TWCCを採用、REMBは無視                             |
 | どちらも未受信 | デフォルト帯域幅を使用、品質低下時に段階的に下げる |
 
 #### 2.5.4 品質制御トリガー
@@ -1144,7 +1147,7 @@ a=fmtp:111 minptime=10;useinbandfec=1;stereo=1
 
 ## 6. ディレクトリ構成（案）
 
-```
+```text
 choicespec/
 ├── cmd/
 │   └── sfu/

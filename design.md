@@ -138,7 +138,7 @@ graph TB
 
 ### 3.2 パッケージ構成
 
-```
+```text
 sfu/
 ├── cmd/
 │   └── sfu/
@@ -551,7 +551,7 @@ SDPに以下のrtcp-fb属性を含める：
 
 **SDP例（映像）:**
 
-```
+```text
 a=rtcp-fb:96 nack
 a=rtcp-fb:96 nack pli
 a=rtcp-fb:96 ccm fir
@@ -572,13 +572,13 @@ a=rtcp-fb:96 transport-cc
 
 **SDP例（H.264 High Profile）:**
 
-```
+```text
 a=fmtp:96 profile-level-id=640032;packetization-mode=1;level-asymmetry-allowed=1
 ```
 
 **SDP例（H.264 Constrained Baseline）:**
 
-```
+```text
 a=fmtp:97 profile-level-id=42e01f;packetization-mode=1;level-asymmetry-allowed=1
 ```
 
@@ -592,7 +592,7 @@ a=fmtp:97 profile-level-id=42e01f;packetization-mode=1;level-asymmetry-allowed=1
 
 **SDP例（Opus）:**
 
-```
+```text
 a=fmtp:111 minptime=10;useinbandfec=1;stereo=1
 ```
 
@@ -1251,7 +1251,7 @@ graph TB
 
 ### 5.1 パッケージ構成
 
-```
+```text
 @sfu/client-sdk/
 ├── src/
 │   ├── index.ts                    # エントリーポイント
